@@ -1,0 +1,66 @@
+{% extends 'practicas/base.html' %}
+
+{% block content %}
+<h1>Detalle de Práctica</h1>
+
+<div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+    <h2>{{ practica.empresa.nombre }}</h2>
+    <p><strong>Período:</strong> {{ practica.fecha_inicio }} - {{ practica.fecha_termino }}</p>
+    <p><strong>Estado:</strong> {{ practica.get_estado_display }}</p>
+    <p><strong>Supervisor:</strong> {{ practica.supervisor_empresa }}</p>
+    <p><strong>Descripción:</strong> {{ practica.descripcion }}</p>
+</div>
+
+<h2>Actividades Realizadas</h2>
+<a href="{% url 'crear_actividad' practica.id %}" class="btn btn-success">Nueva Actividad</a>
+
+{% if actividades %}
+<table>
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Fecha</th>
+            <th>Horas</th>
+            <th>Evidencias</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for actividad in actividades %}
+        <tr>
+            <td>{{ actividad.titulo }}</td>
+            <td>{{ actividad.fecha_realizacion }}</td>
+            <td>{{ actividad.horas_trabajadas }}</td>
+            <td>{{ actividad.evidencias.count }}</td>
+            <td>
+                <a href="{% url 'subir_evidencia' actividad.id %}" class="btn">Subir Evidencia</a>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="5">
+                <strong>Descripción:</strong> {{ actividad.descripcion }}
+                {% if actividad.evidencias.all %}
+                <div style="margin-top: 10px;">
+                    <strong>Evidencias:</strong>
+                    <ul>
+                        {% for evidencia in actividad.evidencias.all %}
+                        <li>
+                            {{ evidencia.descripcion }} - 
+                            <span style="color: {% if evidencia.estado_cumplimiento == 'completo' %}green{% elif evidencia.estado_cumplimiento == 'parcial' %}orange{% else %}red{% endif %}">
+                                {{ evidencia.get_estado_cumplimiento_display }}
+                            </span>
+                            - <a href="{{ evidencia.archivo.url }}" target="_blank">Ver archivo</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay actividades registradas aún.</p>
+{% endif %}
+{% endblock %}

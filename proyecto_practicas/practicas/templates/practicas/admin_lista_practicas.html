@@ -1,0 +1,45 @@
+{% extends 'practicas/base.html' %}
+
+{% block content %}
+<h1>Todas las Prácticas</h1>
+
+{% if practicas %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Empresa</th>
+            <th>Fecha Inicio</th>
+            <th>Fecha Término</th>
+            <th>Estado</th>
+            <th>Actividades</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for practica in practicas %}
+        <tr>
+            <td>{{ practica.id }}</td>
+            <td>{{ practica.estudiante.user.get_full_name }}</td>
+            <td>{{ practica.empresa.nombre }}</td>
+            <td>{{ practica.fecha_inicio }}</td>
+            <td>{{ practica.fecha_termino }}</td>
+            <td>{{ practica.get_estado_display }}</td>
+            <td>{{ practica.actividades.count }}</td>
+            <td>
+                <a href="{% url 'detalle_practica' practica.id %}" class="btn">Ver Detalle</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay prácticas registradas aún.</p>
+{% endif %}
+
+<p style="margin-top: 20px;">
+    <a href="/admin/practicas/practica/add/" class="btn btn-success">Crear Nueva Práctica</a>
+    <a href="{% url 'dashboard_admin' %}" class="btn">Volver al Dashboard</a>
+</p>
+{% endblock %}

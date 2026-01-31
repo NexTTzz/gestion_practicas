@@ -1,0 +1,34 @@
+{% extends 'practicas/base.html' %}
+
+{% block content %}
+<h1>Empresas Colaboradoras</h1>
+
+{% if empresas %}
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>RUT</th>
+            <th>Dirección</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Contacto</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for empresa in empresas %}
+        <tr>
+            <td>{{ empresa.nombre }}</td>
+            <td>{{ empresa.rut }}</td>
+            <td>{{ empresa.direccion }}</td>
+            <td>{{ empresa.telefono }}</td>
+            <td>{{ empresa.email }}</td>
+            <td>{{ empresa.nombre_contacto }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay empresas registradas.</p>
+{% endif %}
+{% endblock %}

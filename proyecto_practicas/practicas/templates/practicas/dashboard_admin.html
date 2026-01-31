@@ -1,0 +1,70 @@
+{% extends 'practicas/base.html' %}
+
+{% block content %}
+<h1>Dashboard de Administración</h1>
+
+<div class="stats-grid">
+    <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <h3>{{ total_empresas }}</h3>
+        <p>Empresas Registradas</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <h3>{{ total_estudiantes }}</h3>
+        <p>Estudiantes</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <h3>{{ total_practicas }}</h3>
+        <p>Total Prácticas</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <h3>{{ practicas_pendientes }}</h3>
+        <p>Pendientes</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+        <h3>{{ practicas_en_curso }}</h3>
+        <p>En Curso</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+        <h3>{{ practicas_finalizadas }}</h3>
+        <p>Finalizadas</p>
+    </div>
+</div>
+
+<h2>Prácticas Recientes</h2>
+{% if practicas_recientes %}
+<table>
+    <thead>
+        <tr>
+            <th>Estudiante</th>
+            <th>Empresa</th>
+            <th>Estado</th>
+            <th>Fecha Inicio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for practica in practicas_recientes %}
+        <tr>
+            <td>{{ practica.estudiante.user.get_full_name }}</td>
+            <td>{{ practica.empresa.nombre }}</td>
+            <td>{{ practica.get_estado_display }}</td>
+            <td>{{ practica.fecha_inicio }}</td>
+            <td>
+                <a href="{% url 'detalle_practica' practica.id %}" class="btn">Ver Detalle</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay prácticas registradas aún.</p>
+{% endif %}
+
+<p style="margin-top: 20px;">
+    <a href="{% url 'lista_todas_practicas' %}" class="btn">Ver Todas las Prácticas</a>
+    <a href="/admin/" class="btn btn-danger">Panel Admin Django</a>
+</p>
+{% endblock %}

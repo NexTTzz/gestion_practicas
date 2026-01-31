@@ -1,0 +1,92 @@
+{% extends 'practicas/base.html' %}
+
+{% block content %}
+<h1>Sistema de Gestión de Prácticas Profesionales</h1>
+
+{% if user.is_authenticated %}
+    {% if user.is_staff %}
+        <!-- Vista para Administradores -->
+        <h2>Panel de Administración</h2>
+        <div class="stats-grid">
+            <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h3>{{ total_empresas }}</h3>
+                <p>Empresas Activas</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <h3>{{ total_estudiantes }}</h3>
+                <p>Estudiantes</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <h3>{{ total_practicas }}</h3>
+                <p>Total Prácticas</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <h3>{{ practicas_activas }}</h3>
+                <p>Prácticas Activas</p>
+            </div>
+        </div>
+        
+        <p style="margin-top: 20px;">
+            <a href="{% url 'dashboard_admin' %}" class="btn">Ir al Dashboard Completo</a>
+            <a href="/admin/" class="btn btn-danger">Panel de Administración Django</a>
+        </p>
+    {% else %}
+        <!-- Vista para Estudiantes -->
+        <h2>Bienvenido, {{ user.get_full_name }}!</h2>
+        
+        {% if tiene_perfil %}
+            <p>Tienes {{ mis_practicas.count }} práctica(s) registrada(s).</p>
+            
+            {% if mis_practicas %}
+                <h3>Tus Prácticas Recientes</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Empresa</th>
+                            <th>Estado</th>
+                            <th>Fecha Inicio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for practica in mis_practicas %}
+                        <tr>
+                            <td>{{ practica.empresa.nombre }}</td>
+                            <td>{{ practica.get_estado_display }}</td>
+                            <td>{{ practica.fecha_inicio }}</td>
+                            <td>
+                                <a href="{% url 'detalle_practica' practica.id %}" class="btn">Ver Detalle</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Aún no tienes prácticas asignadas. Contacta al administrador.</p>
+            {% endif %}
+            
+            <p style="margin-top: 20px;">
+                <a href="{% url 'mis_practicas' %}" class="btn">Ver Todas Mis Prácticas</a>
+                <a href="{% url 'lista_empresas' %}" class="btn btn-success">Ver Empresas Disponibles</a>
+            </p>
+        {% else %}
+            <div class="alert alert-error">
+                <p><strong>No tienes un perfil de estudiante.</strong></p>
+                <p>Por favor, contacta al administrador para que te cree un perfil de estudiante.</p>
+            </div>
+        {% endif %}
+    {% endif %}
+{% else %}
+    <p>Por favor, inicia sesión para acceder al sistema.</p>
+    <p><a href="{% url 'login' %}" class="btn">Iniciar Sesión</a></p>
+    
+    <h2>Acerca del Sistema</h2>
+    <p>Este sistema permite gestionar las prácticas profesionales de estudiantes con empresas colaboradoras.</p>
+    <ul style="margin-left: 20px; margin-top: 10px;">
+        <li>Registro de empresas colaboradoras</li>
+        <li>Asignación de estudiantes a prácticas</li>
+        <li>Registro de actividades realizadas</li>
+        <li>Adjuntar evidencias y estados de cumplimiento</li>
+    </ul>
+{% endif %}
+{% endblock %}
